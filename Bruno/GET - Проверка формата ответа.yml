@@ -1,0 +1,48 @@
+info:
+  name: GET - Проверка формата ответа
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/products?limit=5"
+  params:
+    - name: limit
+      value: "5"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Status code is 200", function () {
+            expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Response contains products", function () {
+            const data = res.getBody();
+            expect(data).to.have.property("products");
+            expect(data.products).to.be.an("array");
+        });
+
+        test("Response contains pagination fields", function () {
+            const data = res.getBody();
+            expect(data).to.have.property("total");
+            expect(data).to.have.property("skip");
+            expect(data).to.have.property("limit");
+        });
+
+        test("Product contains required fields", function () {
+            const data = res.getBody();
+            expect(data.products[0]).to.have.property("id");
+            expect(data.products[0]).to.have.property("title");
+            expect(data.products[0]).to.have.property("price");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

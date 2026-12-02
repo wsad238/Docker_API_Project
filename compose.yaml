@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docker_api_project
+    ports:
+      - "8080:80"
+    restart: unless-stopped
