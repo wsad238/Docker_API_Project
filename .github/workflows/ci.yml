@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check required files
         run: |
@@ -26,9 +26,6 @@ jobs:
 
       - name: Validate Docker Compose
         run: docker compose config --quiet
-
-      - name: Intentional failure test
-        run: exit 1
         
       - name: Build Docker image
         run: docker build -t docker-api-project:ci .
