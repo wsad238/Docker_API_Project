@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -9,7 +10,13 @@
     --text: #20242b;
     --muted: #667085;
     --nav-bg: #1957d6;
+    --accent: #1957d6;
+    --danger: #dc3545;
     --card-shadow: 0 3px 12px rgba(20, 30, 50, 0.06);
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -17,15 +24,13 @@ body {
     font-family: Arial, sans-serif;
     color: var(--text);
     background: var(--page-bg);
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
-
 
 nav {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 14px 20px;
+    gap: 14px;
+    padding: 16px 20px;
     background: var(--nav-bg);
     border-radius: 0 0 16px 16px;
 }
@@ -41,6 +46,15 @@ nav a:hover {
     opacity: 0.8;
 }
 
+.logo {
+    font-size: 20px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
 main {
     max-width: 1200px;
@@ -48,11 +62,52 @@ main {
     padding: 20px;
 }
 
+.intro {
+    margin-bottom: 28px;
+}
+
+.intro h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.intro p {
+    color: var(--muted);
+}
+
+#catalog {
+    scroll-margin-top: 20px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--surface-border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.controls input:focus,
+.controls select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 #status {
     margin: 0 0 16px;
     color: var(--muted);
 }
-
 
 .cards {
     display: grid;
@@ -60,8 +115,9 @@ main {
     gap: 14px;
 }
 
-
 .card {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     padding: 12px;
     background: var(--surface);
@@ -93,11 +149,103 @@ main {
     line-height: 1.35;
 }
 
-.card p {
-    margin: 0;
+.card .price {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.card button,
+.cart-item button,
+.cart-summary button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.card button {
+    margin-top: auto;
+}
+
+.card button:hover,
+.cart-item button:hover,
+.cart-summary button:hover {
+    opacity: 0.85;
+}
+
+.cart-section {
+    margin-top: 40px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    scroll-margin-top: 20px;
+}
+
+.cart-section h2 {
+    margin-top: 0;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 120px;
+}
+
+.cart-item-info p {
+    margin: 5px 0;
     color: var(--muted);
     font-size: 14px;
-    font-weight: 600;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-item button {
+    padding: 7px 11px;
+}
+
+.cart-item .remove-button {
+    background: var(--danger);
+}
+
+.cart-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.cart-summary button {
+    background: var(--danger);
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -119,12 +267,17 @@ main {
 @media (min-width: 768px) {
     nav {
         flex-direction: row;
-        gap: 22px;
-        padding: 14px 32px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
     }
 
     main {
         padding: 24px 32px;
+    }
+
+    .controls {
+        grid-template-columns: 2fr 1fr 1fr;
     }
 
     .cards {
@@ -151,5 +304,9 @@ main {
 @media (max-width: 380px) {
     .cards {
         grid-template-columns: 1fr;
+    }
+
+    .cart-section {
+        padding: 14px;
     }
 }

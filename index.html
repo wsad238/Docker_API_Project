@@ -4,28 +4,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Магазин — каталог</title>
+    <title>Магазин — каталог товаров</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <header>
+        <nav>
+            <a href="#home" class="logo">Магазин</a>
+            <div class="nav-links">
+                <a href="#home">Главная</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#cart" id="cart-link">
+                    Корзина (<span id="cart-count">0</span>)
+                </a>
+            </div>
+        </nav>
+    </header>
 
-    <nav>
-        <a href="#">Главная</a>
-        <a href="#">Каталог</a>
-        <a href="#">Корзина</a>
-        <a href="#">Контакты</a>
-    </nav>
+    <main id="home">
 
-    <main>
-        <p id="status">Загрузка товаров...</p>
+        <section class="intro">
+            <h1>Каталог товаров</h1>
+            <p>Выбирайте товары и добавляйте их в корзину</p>
+        </section>
 
-        <div class="cards" id="products">
-            
-        </div>
+        <section id="catalog">
+
+            <div class="controls">
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Поиск товаров..."
+                    aria-label="Поиск товаров"
+                >
+
+                <select id="category-filter" aria-label="Категория товаров">
+                    <option value="">Все категории</option>
+                </select>
+
+                <select id="sort" aria-label="Сортировка товаров">
+                    <option value="default">Без сортировки</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="title-asc">По названию</option>
+                </select>
+            </div>
+
+            <p id="status">Загрузка товаров...</p>
+
+            <div class="cards" id="products"></div>
+
+        </section>
+
+        <section id="cart" class="cart-section">
+            <h2>Корзина</h2>
+
+            <div id="cart-items">
+                <p>Корзина пока пуста.</p>
+            </div>
+
+            <div class="cart-summary">
+                <strong>
+                    Итого: <span id="cart-total">0.00</span> $
+                </strong>
+
+                <button id="clear-cart" type="button">
+                    Очистить корзину
+                </button>
+            </div>
+        </section>
+
+        <footer id="contacts">
+            <p>Учебный проект интернет-магазина</p>
+            <p>Данные о товарах предоставляются DummyJSON API</p>
+        </footer>
+
     </main>
 
     <script src="script.js"></script>
-</body>
 
+</body>
 </html>
